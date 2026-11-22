@@ -1,5 +1,5 @@
 ---
-title: "002-非线性最优化"
+title: "非线性最优化"
 date: 2026-11-22 00:00:00
 categories: ["统计"]
 breadcrumb: false
