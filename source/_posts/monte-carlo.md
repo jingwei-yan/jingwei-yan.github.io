@@ -1,7 +1,12 @@
 ---
 title: "蒙特卡洛模拟：通过随机抽样进行数值计算"
 date: 2026-11-22 00:00:00
-categories: ["统计"]
+categories: [Notes, Statistics]
+note_order: 1
+short_title: 蒙特卡洛模拟
+tags: [统计]
+permalink: 统计/monte-carlo/
+excerpt: 大数定律、中心极限定理、逆变换采样、接受—拒绝采样、MCMC、Bootstrap
 breadcrumb: false
 mathjax: true
 ---
