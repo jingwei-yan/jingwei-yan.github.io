@@ -1,0 +1,15 @@
+<section class="profile" aria-label="Profile">
+  <p class="focus">LLM Post-training<br>Reinforcement Learning</p>
+  <p>Multimodal Post-training Intern<br>@ <strong>TikTok</strong></p>
+  <p>Previously LLM Post-training Intern<br>@ <strong>ByteDance</strong></p>
+  <p>Master’s Student<br>@ <strong>Nankai University</strong></p>
+  <div class="profile-links">
+    <% for (const [name, url] of contact_links()) { %>
+      <a href="<%= url %>" aria-label="<%= name %>" title="<%= name %>" rel="noopener" target="_blank">
+        <% if (name === 'GitHub') { %><%- icon('github:logo') %>
+        <% } else if (name === 'LinkedIn') { %><strong>in</strong>
+        <% } else { %><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><% } %>
+      </a>
+    <% } %>
+  </div>
+</section>

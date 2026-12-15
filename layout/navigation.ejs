@@ -1,0 +1,18 @@
+<% const active = page.section || page.category || page.categories?.first()?.name || page.title %>
+<% if (page.section === 'Notes' && page.current === 1) { %>
+  <p class="mobile-only mobile-focus"><%= config.description %></p>
+<% } %>
+<div class="navbar top">
+  <div class="navbar-blur">
+    <div class="navbar-container">
+      <nav class="post" aria-label="Main">
+        <% for (const [name, path] of Object.entries(theme.site_tree.index_blog.nav_tabs)) { %>
+          <a href="<%= url_for(path) %>"<% if (name === active) { %> class="active" aria-current="<%= page.layout === 'post' ? 'location' : 'page' %>"<% } %>><%= name %></a>
+        <% } %>
+      </nav>
+    </div>
+  </div>
+</div>
+<% if (page.section && !page.posts.length) { %>
+  <p class="empty-section">暂无文章</p>
+<% } %>

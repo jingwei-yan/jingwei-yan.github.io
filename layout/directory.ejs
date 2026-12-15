@@ -1,0 +1,25 @@
+<widget class="widget-wrapper markdown">
+  <div class="widget-header"><span class="name">Contents</span></div>
+  <div class="widget-body fs14 topic-tree">
+    <% if (note_subjects().length) { %>
+      <a class="directory-section" href="<%= url_for(theme.site_tree.index_blog.nav_tabs.Notes) %>">Notes</a>
+      <% for (const { name, notes } of note_subjects()) { %>
+        <details open>
+          <summary><%= name %></summary>
+          <% for (const { post, number, title } of notes) { %>
+            <a href="<%= url_for(post.path) %>"<% if (page.path === post.path) { %> aria-current="page"<% } %>><%= number %>｜<%= title %></a>
+          <% } %>
+        </details>
+      <% } %>
+    <% } %>
+    <% const insights = site.categories.findOne({ name: 'Insights' })
+       if (insights?.length) { %>
+      <details open>
+        <summary>Insights</summary>
+        <% insights.posts.sort('-date').each(post => { %>
+          <a href="<%= url_for(post.path) %>"<% if (page.path === post.path) { %> aria-current="page"<% } %>><%= post.title %></a>
+        <% }) %>
+      </details>
+    <% } %>
+  </div>
+</widget>
