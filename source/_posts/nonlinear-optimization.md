@@ -1,7 +1,11 @@
 ---
 title: "非线性最优化"
 date: 2026-11-22 00:00:00
-categories: ["统计"]
+categories: [Notes, Statistics]
+note_order: 2
+tags: [统计]
+permalink: 统计/nonlinear-optimization/
+excerpt: 梯度下降、牛顿法、KKT 条件、SQP、内点法、随机搜索（模拟退火、遗传算法、粒子群优化）
 breadcrumb: false
 mathjax: true
 ---

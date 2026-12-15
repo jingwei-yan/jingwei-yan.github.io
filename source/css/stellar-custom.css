@@ -33,7 +33,7 @@
   position: sticky !important;
   position: -webkit-sticky !important;
   top: max(12px, env(safe-area-inset-top)) !important;
-  z-index: 50 !important;
+  z-index: 5 !important;
 }
 
 .navbar.top .navbar-blur {
@@ -43,6 +43,12 @@
     0 0 24px rgba(56, 189, 248, 0.08);
   backdrop-filter: blur(18px) saturate(150%);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+/* Stellar disables the active tab, but posts need a link back to their section. */
+.navbar.top nav a.active {
+  pointer-events: auto;
+  cursor: pointer;
 }
 
 .navbar.top nav a:hover {
@@ -81,7 +87,9 @@
 
 .topic-tree details {
   border-radius: 8px;
-  padding: 0.35rem 0;
+  padding: 0 0 0.35rem;
+  text-align: left;
+  word-break: normal;
 }
 
 .topic-tree summary {
@@ -90,28 +98,183 @@
   line-height: 1.45;
 }
 
-.topic-tree a {
+.topic-tree details a {
   display: block;
   margin: 0.35rem 0 0.25rem 1rem;
   line-height: 1.45;
 }
 
-.topic-tree span {
-  display: block;
-  margin: 0.35rem 0 0.25rem 1rem;
-  color: var(--text-p3);
+.topic-tree .directory-section:hover,
+.topic-tree a[aria-current] {
+  color: var(--theme);
+}
+
+.profile {
+  padding: 0 var(--gap-padding);
+  color: var(--text-p2);
+  text-align: left;
+  word-break: normal;
+  font-size: 0.84rem;
   line-height: 1.45;
+}
+
+.profile p {
+  margin: 0 0 0.72rem;
+}
+
+.profile .focus {
+  color: var(--text);
+  font-size: 0.97rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
 }
 
 .profile-links {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem 0.75rem;
-  margin-top: 0.65rem;
+  align-items: center;
+  gap: 0.85rem;
 }
 
 .profile-links a {
-  line-height: 1.45;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-p1);
+  font-size: 1.14rem;
+  width: 1.5rem;
+  height: 1.65rem;
+}
+
+.profile-links svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.profile-links a[aria-label="LinkedIn"] strong {
+  border: 1.6px solid;
+  border-radius: 3px;
+  width: 1.05rem;
+  height: 1.05rem;
+  box-sizing: border-box;
+  font: bold 0.83rem/0.92rem Arial, sans-serif;
+  text-align: center;
+}
+
+.profile-links a:hover {
+  color: var(--theme);
+}
+
+.mobile-focus, .empty-section {
+  margin: 1rem var(--gap-padding);
+  color: var(--text-p2);
+  font-size: 0.92rem;
+}
+
+.l_right:not(:has(.widgets)) ~ .float-panel .rightbar-toggle {
+  display: none !important;
+}
+
+.l_body[layout='page'] .article.banner.top {
+  background: transparent;
+  margin: 2rem 0 0;
+}
+
+.l_body[layout='page'] .article.banner .content {
+  min-height: 0;
+  aspect-ratio: auto;
+}
+
+.l_body[layout='page'] .article.banner .top {
+  display: none;
+}
+
+.l_body[layout='page'] .article.banner .bottom.only-title {
+  padding: 0 var(--gap-padding);
+}
+
+.l_body[layout='page'] .article.banner h1.title {
+  font-size: 1.75rem;
+  margin: 0;
+  padding: 0;
+}
+
+.l_body[layout='page'] .md-text.content {
+  font-size: 1rem;
+  line-height: 1.65;
+  text-align: left;
+  word-break: normal;
+}
+
+.l_body[layout='page'] .md-text.content h2 {
+  font-size: 1.25rem;
+  margin: 1.8rem 0 0.75rem;
+}
+
+.l_body[layout='page'] .md-text.content p {
+  margin: 0.55rem 0 1rem;
+}
+
+.entry-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.1rem 1rem;
+}
+
+.md-text.content li > time, .years {
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--text-p2);
+}
+
+.entry-line + br {
+  display: none;
+}
+
+.entry-line ~ .entry-line {
+  margin-top: 0.4rem;
+}
+
+.l_body[layout='page'] .md-text.content p:has(.entry-line) {
+  margin-bottom: 0.4rem;
+}
+
+.l_body[layout='page'] .md-text.content ul {
+  margin: 0.35rem 0 1.4rem;
+}
+
+.md-text.content ul:has(> li > time) {
+  list-style: none;
+  padding: 0;
+  margin-top: 1.5rem;
+}
+
+.md-text.content ul:has(> li > time) li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--block-border);
+}
+
+.md-text.content ul:has(> li > time) small {
+  color: var(--text-p2);
+  margin-right: auto;
+  font-size: 0.82rem;
+}
+
+.md-text.content ul:has(> li > time) a {
+  font-weight: 600;
+}
+
+.md-text.content ul:has(> li > time) a::after {
+  content: ' ↗';
+  font-size: 0.85em;
 }
 
 .md-text blockquote {
@@ -119,6 +282,7 @@
 }
 
 .l_body[layout='post'] .article.banner.top {
+  margin-top: 1rem;
   margin-bottom: 1.25rem;
   padding: 1.05rem 1.2rem;
   background: var(--block);
@@ -244,7 +408,7 @@
   margin: 0.6rem auto 0.25rem;
 }
 
-.l_body[layout='post'] article.md-text.content > p:nth-child(2) {
+.l_body[layout='post'] article.md-text.content > p:has(img) + p {
   margin-top: 0.25rem;
   margin-bottom: 1.35rem;
   color: var(--text-p3);
@@ -275,7 +439,31 @@
   margin-bottom: 0.1rem;
 }
 
+@media screen and (max-width: 360px) {
+  .navbar.top nav.post a {
+    padding-inline: 0.55rem;
+    font-size: 0.84rem;
+  }
+
+  .mobile-focus {
+    font-size: 0.82rem;
+  }
+}
+
 @media screen and (max-width: 500px) {
+  .md-text.content li > time {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  .entry-line {
+    flex-direction: column;
+  }
+
+  .l_body .float-panel {
+    --inset: 0.75rem;
+  }
+
   .logo-wrap a.avatar {
     width: 40px;
     height: 40px;
@@ -308,4 +496,58 @@
   .l_body[layout='post'] article.md-text.content h3 {
     font-size: 1.1rem;
   }
+}
+
+.note-groups {
+  margin-inline: 1rem;
+}
+
+.note-group .subject-title {
+  margin: 1.65rem 0 0.9rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.note-group ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.note-group li {
+  border-bottom: 1px solid var(--block-border);
+}
+
+.note-group a {
+  display: flex;
+  border-bottom: none;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.85rem 0;
+  color: var(--text-p1);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+
+.note-group a:hover, .note-group a:focus-visible {
+  color: var(--theme);
+}
+
+.note-group time {
+  color: var(--text-p3);
+  font-size: 0.83rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.note-group + .note-group {
+  margin-top: 2.25rem;
+}
+
+.topic-tree .directory-section {
+  font-weight: 700;
+  color: var(--text);
 }

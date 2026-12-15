@@ -1,0 +1,18 @@
+<%- partial('_partial/main/navbar/nav_tabs_blog') %>
+<div class="note-groups">
+  <% for (const { name, notes } of note_subjects()) { %>
+    <section class="note-group">
+      <h2 class="subject-title"><%= name %></h2>
+      <ol>
+        <% for (const { post, number, title } of notes) { %>
+          <li>
+            <a href="<%= pretty_url(post.path) %>">
+              <span><%= number %>｜<%= title %></span>
+              <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, config.date_format) %></time>
+            </a>
+          </li>
+        <% } %>
+      </ol>
+    </section>
+  <% } %>
+</div>

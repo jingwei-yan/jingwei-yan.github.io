@@ -3,19 +3,25 @@
 ## Source: https://github.com/hexojs/hexo/
 
 # Site
-title: JingweiYan's Blog
-subtitle: 'Welcome to my blog!'       
-description: 'Sharing insights and experiences in programming, technology, and life.'
-keywords: programming, technology, life, blog
-author: JingweiYan
+title: Jingwei Yan
+subtitle: ''
+description: LLM Post-training · Reinforcement Learning
+keywords: LLM Post-training, Reinforcement Learning, Multimodal AI
+author: Jingwei Yan
 language: zh-CN
 timezone: ''
-avatar: /my-blog/img/avatar.png
+avatar: img/avatar.png
+
+# Leave optional contacts blank to hide them everywhere.
+contact:
+  github: https://github.com/jingwei-yan
+  linkedin: https://www.linkedin.com/in/jingwei-yan-37657a3ba
+  email: jingweiyan813@gmail.com
 
 # URL
 ## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
-url: https://jingweiyan813-gif.github.io/my-blog
-root: /my-blog/
+url: https://jingwei-yan.github.io
+root: /
 permalink: :category/:title/
 permalink_defaults:
 pretty_urls:
@@ -69,6 +75,8 @@ index_generator:
 # Category & Tag
 default_category: uncategorized
 category_map:
+  Notes: notes
+  Insights: insights
 tag_map:
 
 # Metadata elements
@@ -79,7 +87,7 @@ meta_generator: true
 ## Hexo uses Moment.js to parse and display date
 ## You can customize the date format as defined in
 ## http://momentjs.com/docs/#/displaying/format/
-date_format: YYYY-MM-DD HH:mm
+date_format: YYYY-MM-DD
 time_format: HH:mm
 ## updated_option supports 'mtime', 'date', 'empty'
 updated_option: 'mtime'
@@ -94,15 +102,18 @@ pagination_dir: page
 include:
 exclude:
 ignore:
+  - "**/source/_posts/data-warehouse-problem.md"
+  - "**/source/_posts/etl-to-layered-warehouse.md"
+  - "**/source/_posts/fact-to-wide-table.md"
+  - "**/source/_posts/data-quality-troubleshooting.md"
 
 # Extensions
 ## Plugins: https://hexo.io/plugins/
 ## Themes: https://hexo.io/themes/
 theme: stellar
 
-inject:
-  head:
-    - <link rel="stylesheet" href="/my-blog/css/stellar-custom.css">
+marked:
+  prependRoot: true
 
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment
