@@ -12,6 +12,7 @@
         </details>
       <% } %>
     <% } %>
+    <a class="directory-section" href="<%= url_for('notes/jottings/') %>"<% if (page.path === 'notes/jottings/index.html') { %> aria-current="page"<% } %>>随记</a>
     <% const insights = site.categories.findOne({ name: 'Insights' })
        if (insights?.length) { %>
       <details open>

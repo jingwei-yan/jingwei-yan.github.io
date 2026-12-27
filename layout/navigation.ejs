@@ -13,6 +13,6 @@
     </div>
   </div>
 </div>
-<% if (page.section && !page.posts.length) { %>
+<% if (page.section && page.posts && !page.posts.length) { %>
   <p class="empty-section">暂无文章</p>
 <% } %>
